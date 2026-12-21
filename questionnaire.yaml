@@ -41,6 +41,10 @@ questions:
   - { code: MI2, dimension: Mental imagery, text: "When I was reading the story I could see the situations happening in the story being played out before my eyes." }
   - { code: MI3, dimension: Mental imagery, text: "I could imagine what the world in which the story took place looked like." }
 
+  # Attention check, placed mid-list. Anyone who doesn't pick the expected value fails it.
+  # Not part of any scale: exclude from dimension scores.
+  - { code: AC1, dimension: Attention check, is_attention_check: true, expected_value: -3, text: "To show you are reading carefully, please select 'Completely disagree' for this statement." }
+
   # Narrative understanding (Busselle & Bilandzic) - negatively worded, so reverse-scored
   - { code: NU1, dimension: Narrative understanding, reverse_scored: true, text: "At points, I had a hard time making sense of what was going on in the story." }
   - { code: NU2, dimension: Narrative understanding, reverse_scored: true, text: "My understanding of the characters is unclear." }
@@ -65,7 +69,3 @@ questions:
   - { code: IP1, dimension: Impact, text: "I want to read the story again sometimes." }
   - { code: IP2, dimension: Impact, text: "I thought it was very rewarding to read this story, because the story was complex at times." }
   - { code: IP3, dimension: Impact, text: "I thought this story was special." }
-
-  # Optional attention check (uncomment to use). Participants who don't pick the expected value fail it.
-  # - { code: AC1, dimension: Attention check, is_attention_check: true, expected_value: 2,
-  #     text: "To show you are reading carefully, please select the option one step left of 'Completely agree'." }

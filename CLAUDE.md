@@ -75,6 +75,8 @@ without asking the user first.
 - **participants**: `id` (uuid), `prolific_id` (unique), `is_sandbox` (bool),
   `status` (`started` | `consented` | `in_progress` | `submitted`), `questionnaire_version_id`,
   `stories_per_participant` (snapshot at assignment time), `consent_version`, `consent_at`,
+  `age_range` (text, a range such as `25-34`, never an exact age) and `gender` (text), both
+  nullable and **not in the UI yet** (answer options and placement to be decided with the user),
   `prolific_study_id`, `prolific_session_id` (both nullable, from URL params),
   `completion_code` (unique, nullable), `created_at`, `last_active_at`, `submitted_at`.
 - **assignments**: `participant_id`, `story_id`, `position` (1..N), `created_at`.
