@@ -13,7 +13,7 @@ scale:
     "-3": "Completely disagree"
     "3": "Completely agree"
 
-# [MC] is replaced with the story's main character name (or "the main character" if unset).
+# Questions say "the main character" for every story. The app still supports an [MC] placeholder for names.
 questions:
   # Story World Absorption Scale (SWAS) - Attention
   - { code: A1, dimension: Attention, text: "When I finished the story I was surprised to see that time had gone by so fast." }
@@ -51,9 +51,9 @@ questions:
   - { code: NU3, dimension: Narrative understanding, reverse_scored: true, text: "I had a hard time recognizing the thread of the story." }
 
   # FID evaluation
-  - { code: F1, dimension: FID, text: "The way the story was told often sounded like [MC]'s own way of thinking and talking." }
-  - { code: F2, dimension: FID, text: "I could always tell whether a thought belonged to [MC] or to the narrator." }
-  - { code: F3, dimension: FID, text: "The story let me see events through [MC]'s eyes." }
+  - { code: F1, dimension: FID, text: "The way the story was told often sounded like the main character's own way of thinking and talking." }
+  - { code: F2, dimension: FID, text: "I could always tell whether a thought belonged to the main character or to the narrator." }
+  - { code: F3, dimension: FID, text: "The story let me see events through the main character's eyes." }
   - { code: F4, dimension: FID, text: "The story kept a good balance between what the characters thought and what they did." }
 
   # Enjoyment
