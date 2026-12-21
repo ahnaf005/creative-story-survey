@@ -10,7 +10,11 @@
     "test": "vitest run --passWithNoTests",
     "typecheck": "tsc --noEmit",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate"
+    "db:migrate": "drizzle-kit migrate",
+    "import:stories": "tsx --env-file=.env.local scripts/import-stories.ts",
+    "import:questionnaire": "tsx --env-file=.env.local scripts/import-questionnaire.ts",
+    "import:main-characters": "tsx --env-file=.env.local scripts/import-main-characters.ts",
+    "hash-password": "tsx scripts/hash-password.ts"
   },
   "dependencies": {
     "@emotion/cache": "^11.14.0",
@@ -37,6 +41,7 @@
     "drizzle-kit": "^0.31.11",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "tsx": "^4.23.16",
     "typescript": "^5",
     "vitest": "^5.1.2"
   },

@@ -146,21 +146,25 @@ in `models_in_pool` (or all models when null).
 Let N = `stories_per_participant`.
 
 - **N = 2:**
-  1. Over all unordered plot pairs {p, q}, p ≠ q, where both plots have ≥1 eligible story in
-     each condition, find the minimum pair count. Among pairs at that minimum, prefer the ones
+  1. Over all unordered plot pairs {p, q}, p ≠ q, where both plots have ≥1 eligible story for
+     every condition × model in the pool, find the minimum pair count. Among pairs at that minimum, prefer the ones
      with the lowest summed single-plot counts; break remaining ties uniformly at random.
   2. One story is `fid`, the other `baseline`. Choose which plot gets `fid` so that per-plot
      condition counts stay balanced (lower count wins; tie = random).
-  3. Within each (plot, condition), pick the (model, sim) story with the fewest exposures;
-     tie = random. Also prefer balancing model counts across the whole study.
-  4. Order (which story is position 1) = whichever condition has been shown first less often;
-     tie = random. This counterbalances order against condition.
+  3. The two stories come from **different models** (currently one `gpt-5.5`, one `gpt-6-luna`), so
+     nobody reads two long stories. Which model gets `fid` is balanced across the study (less-used
+     model/condition pairing wins; tie = random), so model is not confounded with condition.
+     If the pool has only one model, both stories come from it.
+  4. Within each (plot, condition, model), pick the sim with the fewest exposures; tie = random.
+  5. Order (which story is position 1) balances the four combinations of first condition × first
+     model: the less-used of the two possible orders wins; tie = random. This counterbalances
+     order against both condition and model.
 - **N = 1:** pick the plot with fewest exposures (tie = random), then the condition with fewer
   exposures for that plot (tie = random), then the least-used (model, sim) as above.
 
 Write the selection as pure functions over count maps plus an injectable RNG, so vitest can
 cover it: balance over many simulated participants, never the same plot twice, exactly one
-`fid` + one `baseline` when N = 2, sandbox participants excluded from counts, expired
+`fid` + one `baseline` and two different models when N = 2, model × condition and order balanced, sandbox participants excluded from counts, expired
 assignments excluded.
 
 ## 6. Admin area — `/admin`
