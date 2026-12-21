@@ -3,7 +3,7 @@
 # Import with:  npm run import:questionnaire -- questionnaire.yaml --activate
 # Every import creates a NEW version; existing versions are never edited.
 
-label: "v1 - SWAS + narrative understanding + FID + enjoyment/impact"
+label: "v3 - SWAS + narrative understanding + FID + enjoyment/impact, neutral midpoint"
 randomize_order: false
 
 scale:
@@ -11,9 +11,10 @@ scale:
   max: 3
   labels:
     "-3": "Completely disagree"
+    "0": "Neutral"
     "3": "Completely agree"
 
-# [MC] is replaced with the story's main character name (or "the main character" if unset).
+# Questions say "the main character" for every story. The app still supports an [MC] placeholder for names.
 questions:
   # Story World Absorption Scale (SWAS) - Attention
   - { code: A1, dimension: Attention, text: "When I finished the story I was surprised to see that time had gone by so fast." }
@@ -41,15 +42,19 @@ questions:
   - { code: MI2, dimension: Mental imagery, text: "When I was reading the story I could see the situations happening in the story being played out before my eyes." }
   - { code: MI3, dimension: Mental imagery, text: "I could imagine what the world in which the story took place looked like." }
 
+  # Attention check, placed mid-list. Anyone who doesn't pick the expected value fails it.
+  # Not part of any scale: exclude from dimension scores.
+  - { code: AC1, dimension: Attention check, is_attention_check: true, expected_value: -3, text: "To show you are reading carefully, please select 'Completely disagree' for this statement." }
+
   # Narrative understanding (Busselle & Bilandzic) - negatively worded, so reverse-scored
   - { code: NU1, dimension: Narrative understanding, reverse_scored: true, text: "At points, I had a hard time making sense of what was going on in the story." }
   - { code: NU2, dimension: Narrative understanding, reverse_scored: true, text: "My understanding of the characters is unclear." }
   - { code: NU3, dimension: Narrative understanding, reverse_scored: true, text: "I had a hard time recognizing the thread of the story." }
 
   # FID evaluation
-  - { code: F1, dimension: FID, text: "The way the story was told often sounded like [MC]'s own way of thinking and talking." }
-  - { code: F2, dimension: FID, text: "I could always tell whether a thought belonged to [MC] or to the narrator." }
-  - { code: F3, dimension: FID, text: "The story let me see events through [MC]'s eyes." }
+  - { code: F1, dimension: FID, text: "The way the story was told often sounded like the main character's own way of thinking and talking." }
+  - { code: F2, dimension: FID, text: "I could always tell whether a thought belonged to the main character or to the narrator." }
+  - { code: F3, dimension: FID, text: "The story let me see events through the main character's eyes." }
   - { code: F4, dimension: FID, text: "The story kept a good balance between what the characters thought and what they did." }
 
   # Enjoyment
@@ -65,7 +70,3 @@ questions:
   - { code: IP1, dimension: Impact, text: "I want to read the story again sometimes." }
   - { code: IP2, dimension: Impact, text: "I thought it was very rewarding to read this story, because the story was complex at times." }
   - { code: IP3, dimension: Impact, text: "I thought this story was special." }
-
-  # Optional attention check (uncomment to use). Participants who don't pick the expected value fail it.
-  # - { code: AC1, dimension: Attention check, is_attention_check: true, expected_value: 2,
-  #     text: "To show you are reading carefully, please select the option one step left of 'Completely agree'." }
