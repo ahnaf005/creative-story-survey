@@ -3,7 +3,7 @@
 # Import with:  npm run import:questionnaire -- questionnaire.yaml --activate
 # Every import creates a NEW version; existing versions are never edited.
 
-label: "v1 - SWAS + narrative understanding + FID + enjoyment/impact"
+label: "v3 - SWAS + narrative understanding + FID + enjoyment/impact, neutral midpoint"
 randomize_order: false
 
 scale:
@@ -11,6 +11,7 @@ scale:
   max: 3
   labels:
     "-3": "Completely disagree"
+    "0": "Neutral"
     "3": "Completely agree"
 
 # Questions say "the main character" for every story. The app still supports an [MC] placeholder for names.

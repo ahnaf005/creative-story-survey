@@ -28,7 +28,7 @@ user in chat, follow the user and then update this file to match.
   - Use the `drizzle-orm/neon-serverless` driver (`@neondatabase/serverless` `Pool`), **not**
     `neon-http`: story assignment needs interactive transactions.
 - Validation: **zod**. Auth cookies: **jose** (signed JWT in httpOnly cookie). Passwords: **bcryptjs**.
-- YAML parsing for the questionnaire: **yaml**.
+- YAML parsing for the questionnaire: **yaml**. Consent and story text (Markdown): **react-markdown**.
 - Tests: **vitest** (unit tests for assignment, completion codes, importers).
 - Deploy target: **Vercel** (Hobby). Must also run locally with `npm run dev`.
 - Keep dependencies minimal beyond the ones listed here.
@@ -76,7 +76,7 @@ without asking the user first.
   `status` (`started` | `consented` | `in_progress` | `submitted`), `questionnaire_version_id`,
   `stories_per_participant` (snapshot at assignment time), `consent_version`, `consent_at`,
   `age_range` (text, a range such as `25-34`, never an exact age) and `gender` (text), both
-  nullable and **not in the UI yet** (answer options and placement to be decided with the user),
+  nullable, asked on `/about-you` (options in `src/lib/demographics.ts`),
   `prolific_study_id`, `prolific_session_id` (both nullable, from URL params),
   `completion_code` (unique, nullable), `created_at`, `last_active_at`, `submitted_at`.
 - **assignments**: `participant_id`, `story_id`, `position` (1..N), `created_at`.
@@ -103,7 +103,8 @@ progress, e.g. Consent → Story 1 → Story 2 → Submit, labelled without dime
    - Existing, submitted → read-only view of their answers plus their completion code.
 2. **`/consent`.** Text from `content/consent.md` (rendered markdown). Checkbox + "I agree".
    Record `consent_at` and `consent_version`. Declining shows a short exit message, stores nothing else.
-3. **Assignment** happens once, right after consent (section 5). Snapshot the active
+   Then **`/about-you`**: age range and gender, both required but with "Prefer not to say".
+3. **Assignment** happens once, right after `/about-you` (section 5). Snapshot the active
    questionnaire version and `stories_per_participant` onto the participant.
 4. **`/story/[position]`** for position 1..N: the story text, then (below, or on a following
    step) all questions of the participant's questionnaire version.
@@ -112,10 +113,11 @@ progress, e.g. Consent → Story 1 → Story 2 → Submit, labelled without dime
    - Show only question text and the Likert scale. **Never** render dimension names, codes or section titles.
    - If the version has `randomize_order`, shuffle question order per participant per story with
      a seed derived from (participant id, position) so the order is stable on reload.
-   - Likert: MUI `RadioGroup` (row on desktop, stacked on narrow screens) with 7 `Radio`s,
-     values `scale_min..scale_max` (stored raw, −3..+3), endpoint labels from `scale_labels`.
-     Keyboard accessible.
-   - **Autosave** each answer (debounced upsert) and a visible "Save and continue later" button.
+   - Likert: MUI `RadioGroup` drawn as a row of 7 numbered tiles (also one row on phones), shown
+     as 1..7 but stored raw as `scale_min..scale_max` (−3..+3), labels from `scale_labels`
+     under the ends and the midpoint ("Neutral"). One neutral color for all options. Keyboard accessible.
+   - **Autosave** each answer (debounced upsert), with no popup. A bar fixed to the bottom of the
+     screen shows progress, save status and a "Save and continue later" button.
      Update `last_active_at` on every save.
    - "Next" requires every question on that story answered.
 5. **`/review`** (optional summary) → **Submit**. Confirm dialog ("you can't change answers after
@@ -241,6 +243,7 @@ src/db/schema.ts, src/db/index.ts
 src/lib/assignment.ts          pure selection logic + transactional wrapper
 src/lib/auth.ts                participant + admin sessions
 src/lib/completion-code.ts
+src/lib/study.ts               loads a participant's stories, questions, answers; resume path
 src/lib/scoring.ts             normalization, reverse scoring, dimension means
 src/theme.ts                   MUI theme
 scripts/                       importers, hash-password
