@@ -1,0 +1,71 @@
+# Reader questionnaire, asked after EACH story.
+# Participants see only `text` and the Likert scale. `code` and `dimension` are stored for analysis.
+# Import with:  npm run import:questionnaire -- questionnaire.yaml --activate
+# Every import creates a NEW version; existing versions are never edited.
+
+label: "v1 - SWAS + narrative understanding + FID + enjoyment/impact"
+randomize_order: false
+
+scale:
+  min: -3          # stored raw; normalize to 1..7 by adding 4
+  max: 3
+  labels:
+    "-3": "Completely disagree"
+    "3": "Completely agree"
+
+# [MC] is replaced with the story's main character name (or "the main character" if unset).
+questions:
+  # Story World Absorption Scale (SWAS) - Attention
+  - { code: A1, dimension: Attention, text: "When I finished the story I was surprised to see that time had gone by so fast." }
+  - { code: A2, dimension: Attention, text: "When I was reading the story I was focused on what happened in the story." }
+  - { code: A3, dimension: Attention, text: "I felt absorbed in the story." }
+  - { code: A4, dimension: Attention, text: "The story gripped me in such a way that I could close myself off for things that were happening around me." }
+  - { code: A5, dimension: Attention, text: "I was reading in such a concentrated manner that I had forgotten the world around me." }
+
+  # SWAS - Transportation
+  - { code: T1, dimension: Transportation, text: "When I was reading the story it sometimes seemed as if I were in the story world too." }
+  - { code: T2, dimension: Transportation, text: "When reading the story there were moments in which I felt that the story world overlapped with my own world." }
+  - { code: T3, dimension: Transportation, text: "The world of the story sometimes felt closer to me than the world around me." }
+  - { code: T4, dimension: Transportation, text: "When I was finished with reading the story it felt like I had taken a trip to the world of the story." }
+  - { code: T5, dimension: Transportation, text: "Because all of my attention went into the story, I sometimes felt as if I could not exist separate from the story." }
+
+  # SWAS - Emotional engagement
+  - { code: EE1, dimension: Emotional engagement, text: "When I read the story I could imagine what it must be like to be in the shoes of the main character." }
+  - { code: EE2, dimension: Emotional engagement, text: "I felt sympathy for the main character." }
+  - { code: EE3, dimension: Emotional engagement, text: "I felt connected to the main character in the story." }
+  - { code: EE4, dimension: Emotional engagement, text: "I felt how the main character was feeling." }
+  - { code: EE5, dimension: Emotional engagement, text: "I felt for what happened in the story." }
+
+  # SWAS - Mental imagery
+  - { code: MI1, dimension: Mental imagery, text: "When I was reading the story I had an image of the main character in mind." }
+  - { code: MI2, dimension: Mental imagery, text: "When I was reading the story I could see the situations happening in the story being played out before my eyes." }
+  - { code: MI3, dimension: Mental imagery, text: "I could imagine what the world in which the story took place looked like." }
+
+  # Narrative understanding (Busselle & Bilandzic) - negatively worded, so reverse-scored
+  - { code: NU1, dimension: Narrative understanding, reverse_scored: true, text: "At points, I had a hard time making sense of what was going on in the story." }
+  - { code: NU2, dimension: Narrative understanding, reverse_scored: true, text: "My understanding of the characters is unclear." }
+  - { code: NU3, dimension: Narrative understanding, reverse_scored: true, text: "I had a hard time recognizing the thread of the story." }
+
+  # FID evaluation
+  - { code: F1, dimension: FID, text: "The way the story was told often sounded like [MC]'s own way of thinking and talking." }
+  - { code: F2, dimension: FID, text: "I could always tell whether a thought belonged to [MC] or to the narrator." }
+  - { code: F3, dimension: FID, text: "The story let me see events through [MC]'s eyes." }
+  - { code: F4, dimension: FID, text: "The story kept a good balance between what the characters thought and what they did." }
+
+  # Enjoyment
+  - { code: EN1, dimension: Enjoyment, text: "I thought it was an exciting story." }
+  - { code: EN2, dimension: Enjoyment, text: "I thought it was fun to read this story." }
+  - { code: EN3, dimension: Enjoyment, text: "I thought it was an enthralling story." }
+  - { code: EN4, dimension: Enjoyment, text: "I read the story with great interest." }
+  - { code: EN5, dimension: Enjoyment, text: "I thought the story was beautiful." }
+  - { code: EN6, dimension: Enjoyment, text: "I thought the story was written well." }
+  - { code: EN7, dimension: Enjoyment, text: "The style in which the story was written was appealing to me." }
+
+  # Impact (alpha = .61 in the source study: exploratory)
+  - { code: IP1, dimension: Impact, text: "I want to read the story again sometimes." }
+  - { code: IP2, dimension: Impact, text: "I thought it was very rewarding to read this story, because the story was complex at times." }
+  - { code: IP3, dimension: Impact, text: "I thought this story was special." }
+
+  # Optional attention check (uncomment to use). Participants who don't pick the expected value fail it.
+  # - { code: AC1, dimension: Attention check, is_attention_check: true, expected_value: 2,
+  #     text: "To show you are reading carefully, please select the option one step left of 'Completely agree'." }
