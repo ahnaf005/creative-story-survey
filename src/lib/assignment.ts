@@ -159,7 +159,7 @@ export function countsTowardBalance(
 
 // --- Database wrapper ---
 
-function expiryHours() {
+export function expiryHours() {
   const hours = Number(process.env.ASSIGNMENT_EXPIRY_HOURS || 2);
   if (!(hours > 0)) throw new Error("ASSIGNMENT_EXPIRY_HOURS must be a positive number");
   return hours;

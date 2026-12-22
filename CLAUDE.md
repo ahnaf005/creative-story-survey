@@ -187,12 +187,15 @@ Pages:
 - **Participant detail:** their answers per story, showing code, dimension, question text,
   raw value (−3..+3), normalized value (+4 → 1..7) and reverse-scored value where relevant.
   Per-dimension means. Attention-check pass/fail.
-- **Sandbox:** create sandbox IDs (single or batch, e.g. `TEST_001…TEST_010`), and delete sandbox
-  participants (cascades to assignments and responses). Deleting is allowed **only** for sandbox
-  participants; real participants cannot be deleted from the UI.
-- **Scores:** mean / SD / n of Likert scores by dimension × condition, with filters for model and
-  plot. Real participants only by default, toggle to include sandbox. Use normalized 1..7 with
-  reverse-scored items flipped.
+- **Sandbox:** create sandbox IDs (single or batch, e.g. `TEST_001…TEST_010`), **reset** sandbox
+  participants (keeps the ID, removes assignments and answers, back to `started` so they redo
+  consent → about-you → new stories), and delete sandbox participants (cascades to assignments and
+  responses). Reset and delete are allowed **only** for sandbox participants (checked server-side);
+  real participants cannot be reset or deleted from the UI. There is no reset in the participant area.
+- **Scores:** mean / SD / n of Likert scores by dimension × condition (plus fid − baseline), with
+  filters for model and plot. Real participants only by default, toggle to include sandbox;
+  "submitted only" (default on) and "exclude failed attention check" toggles. Use normalized 1..7
+  with reverse-scored items flipped; attention checks are not scored.
 - **Stories:** browse plots → models → sims → baseline/fid text. Show word count and exposure
   count. Edit `main_character` and toggle `is_active`.
 - **Questionnaire:** list versions, show items (code, dimension, text, flags), mark one version
@@ -201,9 +204,14 @@ Pages:
   changes affect only participants who start afterwards.
 - **Export:** CSV downloads.
   - `responses_long.csv`: one row per answer with prolific_id, is_sandbox, status, position,
-    story_id, plot, model, sim, condition, word_count, version, question code, dimension,
-    reverse_scored, is_attention_check, raw value, normalized value, scored value, timestamps.
-  - `participants.csv`: one row per participant.
+    story_id, plot, model, sim, condition, word_count, version, question code, question position,
+    dimension, reverse_scored, is_attention_check, raw value, normalized value, scored value,
+    attention_passed (attention items only), timestamps.
+  - `participants.csv`: one row per participant (incl. age range, gender, assigned stories,
+    attention checks passed / total).
+  - Both include sandbox rows, flagged by `is_sandbox`; filter them out in analysis. Served by
+    `GET /api/admin/export/[file]` (admin session required, `no-store`). Text cells that start
+    with `= + - @` are prefixed with `'` to block spreadsheet formula injection.
 
 ## 7. Importers (run by the user or Claude Code from the terminal)
 
@@ -245,6 +253,9 @@ src/lib/auth.ts                participant + admin sessions
 src/lib/completion-code.ts
 src/lib/study.ts               loads a participant's stories, questions, answers; resume path
 src/lib/scoring.ts             normalization, reverse scoring, dimension means
+src/lib/admin-data.ts          admin queries (overview, participants, scores, stories, CSV)
+src/lib/csv.ts, sandbox.ts, rate-limit.ts   CSV writer, sandbox ID rules, login rate limit
+src/app/admin/actions.ts       admin server actions (each calls requireAdmin)
 src/theme.ts                   MUI theme
 scripts/                       importers, hash-password
 content/consent.md
